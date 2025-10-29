@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'; 
 import { useFrame } from '@react-three/fiber';
 
+
+
 export const Box = ({ position = [0, 0, 0] }) => {
     const meshRef = useRef();
     const [hovered, setHovered] = useState(false);
@@ -81,10 +83,38 @@ export const Box = ({ position = [0, 0, 0] }) => {
             receiveShadow
         >
             <boxGeometry args={[width, height, depth]} />
+                {/* Eyes */ }
+            <mesh position={[-0.5, 0.5, 1.3]}>
+                <sphereGeometry args={[0.3, 20, 20]} />
+                <meshStandardMaterial color="white" />
+            </mesh>
+
+            <mesh position={[0.5, 0.5, 1.3]}>
+                <sphereGeometry args={[0.3, 20, 20]} />
+                <meshStandardMaterial color="white" />
+            </mesh>
+
+            <mesh position={[0.5, 0.5, 1.6]} >
+                <sphereGeometry args={[0.1, 16, 16]} />
+                <meshStandardMaterial color="black" />
+            </mesh>
+
+            <mesh position={[-0.5, 0.5, 1.6]} >
+                <sphereGeometry args={[0.1, 16, 16]} />
+                <meshStandardMaterial color="black" />
+            </mesh>
+
+            {/* Mouth */ }
+          <mesh position={[0, -0.3, 1.3]} rotation={[Math.PI / -1, 0, 0]}>
+            <torusGeometry args={[0.5, 0.05, 16, 100, Math.PI]} />
+              <meshStandardMaterial color="black" />
+          </mesh>            
             <meshStandardMaterial 
                 color={color} 
                 roughness={0.3}
                 metalness={0.5}
+                castShadow
+
             />
         </mesh>
     );

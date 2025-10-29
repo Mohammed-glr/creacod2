@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { OrbitControls, PerspectiveCamera, Environment } from '@react-three/drei'
 import './index.css'
 import { Box } from './Box'
+import { Emoji } from './bal'
 function App() {
   const [horizontalRoller, setHorizontalRoller] = useState(0)
   const [verticalRoller, setVerticalRoller] = useState(0)
@@ -49,16 +50,6 @@ function App() {
     }
   }
 
-  const handleRandomize = () => {
-    setHorizontalRoller(Math.random() * window.innerWidth)
-    setVerticalRoller(Math.random() * window.innerHeight)
-    setRightDiagonalRoller(Math.random() * window.innerWidth)
-    setLeftDiagonalRoller(Math.random() * window.innerHeight)
-  }
-
-  const toggleAutoMove = () => {
-    setAutoMove((prev) => !prev)
-  }
 
   const spacing = 15; 
   const numBoxes = 15;
@@ -115,11 +106,11 @@ function App() {
 
   return (
     <div 
-      className="h-screen w-screen bg-gradient-to-b from-purple-900 via-black to-black"
+      className="h-screen w-screen"
       onWheel={handleWheel}
     >
       <Canvas shadows>
-        <PerspectiveCamera makeDefault position={[0, 0, 10]} fov={50} />
+        <PerspectiveCamera makeDefault position={[0, -4, 10]} />
         <OrbitControls 
           enableDamping 
           dampingFactor={0.05} 
@@ -143,20 +134,20 @@ function App() {
         <Environment preset="sunset" />
         
         {horizontalBoxes.map(({ key, position }) => (
-          <Box key={key} position={position} />
+          <Emoji key={key} position={position} />
         ))}
         
         {verticalBoxes.map(({ key, position }) => (
           <Box key={key} position={position} />
         ))}
         
-        {rightDiagonalBoxes.map(({ key, position }) => (
+        {/* {rightDiagonalBoxes.map(({ key, position }) => (
           <Box key={key} position={position} />
         ))}
         
         {leftDiagonalBoxes.map(({ key, position }) => (
           <Box key={key} position={position} />
-        ))}
+        ))} */}
       </Canvas>
     </div>
   )
